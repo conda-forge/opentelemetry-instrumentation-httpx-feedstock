@@ -1,5 +1,5 @@
 {% set name = "opentelemetry-instrumentation-httpx" %}
-{% set version = "0.67b1" %}
+{% set version = "0.67b2" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/opentelemetry_instrumentation_httpx-{{ version }}.tar.gz
-  sha256: 292a02036c04a885148bade65b4e34f1d2d837cc1d0de84ce9d04385dff5a7f7
+  sha256: d9798952a10b3a48304ff69b3cb772cc997a896179922c637343489c89f84396
 
 build:
   noarch: python
@@ -22,10 +22,12 @@ requirements:
   run:
     - python >={{ python_min }}
     - opentelemetry-api ~=1.12
-    - opentelemetry-instrumentation =={{ version }}
-    - opentelemetry-semantic-conventions =={{ version }}
-    - opentelemetry-util-http =={{ version }}
-    - wrapt >=1.0.0,<3.0.0
+    - opentelemetry-instrumentation ==0.67b2
+    - opentelemetry-semantic-conventions ==0.67b2
+    - opentelemetry-util-http ==0.67b2
+    - wrapt <3.0.0,>=1.0.0
+    # - httpx2 >=2.0.0
+    # - httpx >=0.18.0
 
 test:
   imports:
